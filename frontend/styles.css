@@ -1,0 +1,449 @@
+/* 1. Global reset and variables */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --dark: #111827;
+    --background: #f8fafc;
+    --text: #1f2937;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--background);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 2. Navigation bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 16px 5%;
+
+    background: var(--dark);
+    color: white;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a:hover {
+    color: #93c5fd;
+}
+
+/* 3. Hero section */
+
+.hero {
+    background: #eff6ff;
+    text-align: center;
+    padding: 64px 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+#special-price {
+    color: red;
+}
+
+/* 4. Reusable button */
+
+.btn {
+    display: inline-block;
+
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+
+    background: var(--primary);
+    color: white;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* 5. Products section */
+
+.products-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    scroll-margin-top: 100px;
+}
+
+.products-section h2 {
+    margin-bottom: 20px;
+}
+
+/* 6. Search form */
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.search-form label {
+    flex-basis: 100%;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* 7. Product grid */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+/* 8. Product card */
+
+.product-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #f1f5f9;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 1.15rem;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.product-info .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+.sale-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    background: #dc2626;
+    color: white;
+
+    padding: 4px 10px;
+    border-radius: 4px;
+
+    font-size: 0.75rem;
+}
+
+
+.product-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    gap: 6px;
+}
+
+.control input,
+.control select {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+}
+
+#product-count {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.cart-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.cart-section h2 {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cart-section h3 {
+    margin: 12px 0;
+}
+
+.coupon-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 520px;
+    margin-top: 16px;
+}
+
+.coupon-control label {
+    flex-basis: 100%;
+}
+
+.coupon-control input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+#coupon-message,
+#cart-message,
+#cart-discount {
+    margin-top: 8px;
+}
+
+#clear-cart {
+    margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+
+    .product-controls {
+        flex-direction: column;
+    }
+
+    .control {
+        flex-basis: auto;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* 9. Login page */
+
+.login-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 24px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* 10. Footer */
+
+footer {
+    text-align: center;
+    padding: 24px;
+
+    background: var(--dark);
+    color: white;
+}
+
+/* 11. Tablet layout */
+
+@media (max-width: 768px) {
+
+    .product-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+/* 12. Mobile layout */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .login-container {
+        margin: 30px 16px;
+    }
+}

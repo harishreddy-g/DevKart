@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevKart-Online Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Devkart</a>
+
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <span>
+                Cart (<span id="cart-count">0</span>)
+            </span>
+        </nav>
+    </header>
+    <main>
+
+        <section class="hero">
+            <h1>Upgrade your everyday tech.</h1>
+
+            <p>
+                Discover quality electronics
+                and accessories.
+            </p>
+
+            <a href="#products" class="btn">
+                Explore Products
+            </a>
+        </section>
+
+       
+<section id="products" class="products-section">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-controls">
+
+        <div class="control">
+            <label for="search">Search products</label>
+
+            <input
+                type="search"
+                id="search"
+                placeholder="Search products..."
+            >
+        </div>
+
+        <div class="control">
+            <label for="category">Category</label>
+
+            <select id="category">
+                <option value="all">All categories</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Audio">Audio</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="sort">Sort by price</label>
+
+            <select id="sort">
+                <option value="default">Default</option>
+                <option value="asc">Low to High</option>
+                <option value="desc">High to Low</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="maximum-price">Maximum price</label>
+            <input
+                type="number"
+                id="maximum-price"
+                min="0"
+                placeholder="Maximum price"
+            >
+        </div>
+
+    </div>
+
+    <p id="product-count" aria-live="polite"></p>
+
+    <div id="product-grid" class="product-grid">
+        <!-- JavaScript generates products here -->
+    </div>
+
+</section>
+
+<section class="cart-section">
+
+    <h2>Shopping Cart</h2>
+
+    <div id="cart-items"></div>
+
+    <h3>
+        Total: <span id="cart-total">₹0</span>
+    </h3>
+    <p id="cart-discount"></p>
+
+    <div class="coupon-control">
+        <label for="coupon">Coupon code</label>
+        <input type="text" id="coupon" placeholder="Enter coupon code">
+        <button id="apply-coupon" class="btn" type="button">Apply</button>
+    </div>
+    <p id="coupon-message" aria-live="polite"></p>
+    <p id="cart-message" aria-live="polite"></p>
+
+    <button id="clear-cart" class="btn" type="button">
+        Clear Cart
+    </button>
+
+</section>
+
+    </main>
+    <footer>
+        <p>© DevKart. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
